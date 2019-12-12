@@ -4,6 +4,11 @@ A wrapper for server methods such as COUNTRY_BY_ID, AREA_BY_ID and other.
 
 See the class Vgip\Intime\Api\Api comments for descriptions of method parameters.
 
+## Parameter Processing
+
+Despite the declared parameter `$name`, which is used in many API methods, in fact it is not used and does not affect the return of results. The parameter was left in the hope that Intime developers will someday make the API functionality match the documentation.
+
+By default (if not set) for all methods where the `$countyId` parameter is used, it is 215 (Ukraine). This functionality is not declared in Intime API documentation, experimentally identified.
 
 ## Accordance of Api Class methods to server actions
 
@@ -13,8 +18,8 @@ Api methods | Server action
 ------------ | -------------
 getCountry() | COUNTRY_BY_ID
 getRegion(), getArea()  | AREA_FILTERED
-getDistrict(), getDistrictById() | DISTRICT_FILTERED
-getLocality(), getLocalityByRegionId() | LOCALITY_FILTERED
+getDistrict(), getDistrictById(), getDistrictByRegionId(),  getDistrictByAreaId()| DISTRICT_FILTERED
+getLocality(), getLocalityById(), getLocalityByRegionId(), getLocalityByAreaId(), getLocalityByDistrictId() | LOCALITY_FILTERED
 getBranch() | BRANCH_FILTERED
 
 ### Country
@@ -27,20 +32,22 @@ getCountry(int $id = null): ResultConnectionInterface;
 getRegion(int $id = null, ?int $countryId = 215, string $name = null): ResultConnectionInterface;
 getArea(int $id = null, ?int $countryId = 215, string $name = null): ResultConnectionInterface;
 ```
-Default country id #215 is Ukraine. If set to `null`, then the server will still return results only for Ukraine.
-
-Property $name does not affect the output of results, any value is interpreted by the server as null.
 
 ### District
 ```php
 getDistrict(int $id = null, int $countryId = null, int $regionId = null, string $name = null): ResultConnectionInterface;
 getDistrictById(int $id = null): ResultConnectionInterface;
+getDistrictByRegionId(int $regionId = null): ResultConnectionInterface;
+getDistrictByAreaId(int $regionId = null): ResultConnectionInterface;
 ```
 
 ### Locality
 ```php
 getLocality(int $id = null, int $countryId = null, int $regionId = null, int $districtId = null, string $name = null): ResultConnectionInterface;
+getLocalityById(int $id = null): ResultConnectionInterface;
 getLocalityByRegionId(int $regionId = null): ResultConnectionInterface;
+getLocalityByAreaId(int $regionId = null): ResultConnectionInterface;
+getLocalityByDistrictId(int $districtId = null): ResultConnectionInterface;
 ```
 
 ### Branch
