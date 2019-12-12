@@ -25,6 +25,14 @@ getBranchApi2() | BRANCH_BY_DC
 getBranchWorkHours() | BRANCH_WORK_HOURS
 getContentDescription() | GOODS_DESC_BY_ID
 getPackaging() | BOX_BY_ID
+createDeclaration() | DECLARATION_INSERT_UPDATE
+updateDeclaration() | DECLARATION_UPDATE
+deleteDeclaration() | DECLARATION_DELETE
+getDeclaration() | INFO_TN
+getDeclarationCalculate() | DECLARATION_CALCULATE
+getDeclarationStatus() | DECLARATION_STATUS_HISTORY 
+getDeclarationStatusByAdditionalNumber() | DECLARATION_STATUS_HIST
+
 
 ### Country
 ```php
@@ -81,7 +89,7 @@ getBranchWorkHours(int $branchId = null): ResultConnectionInterface;
 ```
 
 
-### Content description
+### Content Description
  
 ```php
 getContentDescription(int $id = null): ResultConnectionInterface;
@@ -93,4 +101,53 @@ getContentDescription(int $id = null): ResultConnectionInterface;
 ```php
 getPackaging(int $id = null): ResultConnectionInterface;
 ```
-Other methods see in class - documentation under construction.
+
+
+### Declaration Create
+
+```php
+createDeclaration(array $data): ResultConnectionInterface;
+```
+
+
+### Declaration Update
+
+```php
+updateDeclaration(array $data): ResultConnectionInterface;
+```
+
+
+### Declaration Delete
+
+```php
+deleteDeclaration(string $id = null): ResultConnectionInterface;
+```
+
+
+### Declaration
+
+```php
+getDeclaration(string $id = null): ResultConnectionInterface;
+```
+
+
+### Declaration Calculate
+
+```php
+getDeclarationCalculate(array $data): ResultConnectionInterface;
+```
+
+
+### Declaration Status
+
+```php
+getDeclarationStatus(string $id = null, string $additionalId = null): ResultConnectionInterface;
+```
+
+
+### Declaration Status by Additional Number
+
+```php
+getDeclarationStatusByAdditionalNumber(string $id = null, string $additionalNumber = null): ResultConnectionInterface
+```
+
