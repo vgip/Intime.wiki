@@ -14,13 +14,13 @@ By default (if not set) for all methods where the `$countyId` parameter is used,
 
 Actual accordance see in private property `$actionAccordance` method in `Vgip\Intime\Dir\ActionAccordance`
 
-Api methods | Server action
+Vgip\Intime\Api\Api methods | Intime API action
 ------------ | -------------
 getCountry() | COUNTRY_BY_ID
 getRegion(), getArea()  | AREA_FILTERED
 getDistrict(), getDistrictById(), getDistrictByRegionId(),  getDistrictByAreaId()| DISTRICT_FILTERED
 getLocality(), getLocalityById(), getLocalityByRegionId(), getLocalityByAreaId(), getLocalityByDistrictId() | LOCALITY_FILTERED
-getBranch() | BRANCH_FILTERED
+getBranch(), getBranchById(), getBranchByRegionId(), getBranchByAreaId(), getBranchByDistrictId(), getBranchByLocalityId() | BRANCH_FILTERED
 
 ### Country
 ```php
@@ -52,7 +52,12 @@ getLocalityByDistrictId(int $districtId = null): ResultConnectionInterface;
 
 ### Branch
 ```php
-getBranch(int $id = null, int $countryId = null, int $regionId = null, int $districtId = null, int $localityId = null, string $name = null): ResultConnectionInterface
+getBranch(int $id = null, int $countryId = 215, int $regionId = null, int $districtId = null, int $localityId = null, string $name = null): ResultConnectionInterface;
+getBranchById(int $id = null): ResultConnectionInterface;
+getBranchByRegionId(int $regionId = null): ResultConnectionInterface;
+getBranchByAreaId(int $regionId = null): ResultConnectionInterface;
+getBranchByDistrictId(int $districtId = null): ResultConnectionInterface;
+getBranchByLocalityId(int $localityId = null): ResultConnectionInterface;
 ```
 
 Other methods see in class - documentation under construction.
