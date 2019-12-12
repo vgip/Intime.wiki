@@ -21,6 +21,10 @@ getRegion(), getArea()  | AREA_FILTERED
 getDistrict(), getDistrictById(), getDistrictByRegionId(),  getDistrictByAreaId()| DISTRICT_FILTERED
 getLocality(), getLocalityById(), getLocalityByRegionId(), getLocalityByAreaId(), getLocalityByDistrictId() | LOCALITY_FILTERED
 getBranch(), getBranchById(), getBranchByRegionId(), getBranchByAreaId(), getBranchByDistrictId(), getBranchByLocalityId() | BRANCH_FILTERED
+getBranchApi2() | BRANCH_BY_DC
+getBranchWorkHours() | BRANCH_WORK_HOURS
+getContentDescription() | GOODS_DESC_BY_ID
+getPackaging() | BOX_BY_ID
 
 ### Country
 ```php
@@ -60,4 +64,33 @@ getBranchByDistrictId(int $districtId = null): ResultConnectionInterface;
 getBranchByLocalityId(int $localityId = null): ResultConnectionInterface;
 ```
 
+
+### Branch (Old id from API v2.0)
+
+The method is intended for retrieving information on branches by the API 2.0 identifiers.
+
+```php
+getBranchApi2(int $idApi2 = null): ResultConnectionInterface;
+```
+
+
+### Branch Hours
+
+```php
+getBranchWorkHours(int $branchId = null): ResultConnectionInterface;
+```
+
+
+### Content description
+ 
+```php
+getContentDescription(int $id = null): ResultConnectionInterface;
+```
+
+
+### Packaging
+
+```php
+getPackaging(int $id = null): ResultConnectionInterface;
+```
 Other methods see in class - documentation under construction.
