@@ -1,8 +1,7 @@
 # Vgip\Intime\Api\Api
 
-A wrapper for server methods such as COUNTRY_BY_ID, AREA_BY_ID and other.
+A wrapper for server methods such as COUNTRY_BY_ID, DECLARATION_UPDATE and other.
 
-See the class Vgip\Intime\Api\Api comments for descriptions of method parameters.
 
 ## Parameter Processing
 
@@ -148,6 +147,6 @@ getDeclarationStatus(string $id = null, string $additionalId = null): ResultConn
 ### Declaration Status by Additional Number
 
 ```php
-getDeclarationStatusByAdditionalNumber(string $id = null, string $additionalNumber = null): ResultConnectionInterface
+getDeclarationStatusByAdditionalNumber(string $id = null, string $additionalNumber = null): ResultConnectionInterface;
 ```
 
