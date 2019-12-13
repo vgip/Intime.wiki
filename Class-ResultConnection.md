@@ -63,7 +63,7 @@ All keys and values of the answers from API data are unchanged.
 
 ## getAnswerArray()
 
-Get answer as array with converted keys and values. 
+Get answer as array with converted to internal format keys and values.
 
 Result example:
 ```console
