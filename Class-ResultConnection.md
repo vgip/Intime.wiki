@@ -95,6 +95,10 @@ All keys and values of the answers from API data converted to internal format. I
 
 If necessary, you can use your own converter. To do this, create your own converter for the action (for example, as Vgip\Intime\Entity\Branch) and set it to Vgip\Intime\Api\Result\ProcessingSetter (Singleton) before starting the Vgip\Intime\Api\Api.
 
+```php
+getAnswerArray(): ?array
+```
+
 
 ## getAnswerObject()
 
@@ -128,6 +132,8 @@ Get an array of objects using get*() methods to access object properties. If the
         )
 ```
 Each key of the array written in the `data` private property is a reference point for a get function. For example, to get the `id` property you need to write such code: `...->getId()`, to get the `nameShortUa` property you need to write such code: `...->getNameShortUa()` and etc.
+
+All keys (for use as a method) and values of the answers from API data converted to internal format.
 
 ```php
 getAnswerObject(): ?array
@@ -188,13 +194,13 @@ getRequestBody(): ?string;
 Get data for request building or `null`, if data not exists (request created without parameters e.g. `$api->getCountry()`).
 
 ```php
-getRequestData(): ?array
+getRequestData(): ?array;
 ```
 
 
 ## getConnectionData()
 
-Get allconnection data as array. Data may contain key for API.
+Get all connection data as array. Data may contain key for API.
 
 ```php
 getConnectionData(): array;
