@@ -101,9 +101,44 @@ Result example:
 
 All keys and values of the answers from API data converted to internal format.
 
+If necessary, you can use your own converter. To do this, create your own converter for the action (for example, as Vgip\Intime\Entity\Branch) and set it to Vgip\Intime\Api\Result\ProcessingSetter (Singleton) before starting the Vgip\Intime\Api\Api.
+
+
+## getAnswerObject()
+
+Get an array of objects using get*() methods to access object properties. 
+
+```console
+[1] => Vgip\Intime\Entity\Helper\StorageHook Object
+        (
+            [data:Vgip\Intime\Entity\Helper\StorageHook:private] => Array
+                (
+                    [id] => 2290
+                    [parentId] => 
+                    [typeId] => 2
+                    [number] => 6
+                    [nameUa] => Миколаїв - 6
+                    [nameEn] => 
+                    [nameRu] => Николаев - 6
+                    [nameShortUa] => Миколаїв - 6
+                    [nameShortEn] => 
+                    [nameShortRu] => Николаев - 6
+                    [localityId] => 151
+                    [latitude] => 46,982941
+                    [longitude] => 31,999182
+                    [companyId] => 1
+                    [addressUa] => пр. Героїв України, 3
+                    [addressEn] => 
+                    [addressRu] => пр. Героев Украины, 3
+                    [updateDate] => 2018-12-03
+                    [status] => 1
+                )
+        )
+```
+Each key of the array written in the Date private property is a reference point for a get function. For example, to get the `id` property you need to write such code: `...->getId()`, to get the `nameShortUa` property you need to write such code: `...->getNameShortUa()` and etc.
 
 ```php
-getAnswerArray(): ?array
+getAnswerObject(): ?array
 ```
 
 
