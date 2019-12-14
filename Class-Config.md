@@ -27,7 +27,9 @@ API URL to connect. Default values see in Vgip\Intime\Api\ConfigDefault, constan
 
 _Property type:_ **string**
 
-Type of connection to API: REST or SOAP (SOAP not available yet, under construction).
+Type of connection to API.
+
+Available values: REST or SOAP (SOAP not available yet, under construction).
 
 
 ## $connection
@@ -60,15 +62,47 @@ Require (`true`) or not (`false`) verification of peer name if SSL (https) conne
 
 ## $restRequestType
 
+_Property type:_ **string**
+
+REST request type. 
+
+Available values: "GET" or "POST".
+
+It is recommended to use only POST because GET values ​​are not available for all actions (it is written in the server documentation for API). In reality, GET requests work only for several actions.
 
 ## $restContentType
+
+_Property type:_ **string**
+
+REST content type header.
+
+Available values: "application/json", "application/xml" and "text/xml".
+
+The header affects the type of response received (XML or JSON).
 
 
 ## $resultValidation
 
+_Property type:_ **bool**
+
+Validate data (`true`) or not (`false`) from API result.
+
+Only applicable if running Vgip\Intime\Api\Api methods `getAnswerArray()` or `getAnswer()`.
+
 
 ## $resultConnection
 
+_Property type:_ **Vgip\Intime\Api\ResultConnectionInterface Object**
+
+Object with connection results.
+
 
 ## $resultDataSkipIfError
+
+_Property type:_ **bool**
+
+Hide API response row results if at least one error is found in it.
+
+Only applicable if running Vgip\Intime\Api\Api methods `getAnswerArray()` or `getAnswer()` and $this->resultValidation() set to `true`.
+
 
