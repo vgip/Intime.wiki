@@ -1,8 +1,8 @@
 # Vgip\Intime\Api\Config
 
-Main configuration option. All properties have public the same setter and getter methods. For example, the $key property is set using the setKey() method and can be get using getKey().
+Main configuration option. All properties have public the same setter and getter methods. For example, the `$key` property is set using the `setKey()` method and can be get using `getKey()`.
 
-All properties and their methods are in trait Vgip\Intime\Api\ConfigTrait
+All properties and their methods are in trait Vgip\Intime\Api\ConfigTrait.
 
 
 ## $key
@@ -14,7 +14,7 @@ To use all the methods of the API, you can get key by registering on the site [i
 
 ## $url
 
-API URL to connect. Default values see in Vgip\Intime\Api\ConfigDefault, constants URL_*
+API URL to connect. Default values see in Vgip\Intime\Api\ConfigDefault, constants with name pattern "URL_*"
 
 ## $connectionType
 
