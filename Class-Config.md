@@ -4,7 +4,7 @@ Main configuration option. All properties have public the same setter and getter
 
 All properties and their methods are in trait Vgip\Intime\Api\ConfigTrait.
 
-See some default values in Class Vgip\Intime\Api\ConfigDefault constants.
+You can view the default values and their possible options in the class Vgip\Intime\Api\ConfigDefault constants.
 
 
 ## $key
