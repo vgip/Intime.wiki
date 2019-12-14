@@ -1,0 +1,2 @@
+# Vgip\Intime\Api\Config
+
